@@ -6,6 +6,8 @@ import {
   type MetadataCardSkeletonProps,
 } from './metadata-card-skeleton'
 import { TotalOfPatientsMetadataCard } from './total-of-patients-metadata-card'
+import { TotalOfPatientsWithAlertMetadataCard } from './total-of-patients-with-alert-metadata-card'
+import { TotalOfSessionsMetadataCard } from './total-of-sessions-metadata-card'
 
 type MetadataKeys = 'users' | 'applications' | 'alerts'
 
@@ -48,8 +50,13 @@ export function MetadataSection({
         <TotalOfPatientsMetadataCard {...metadata.users} />
       </Suspense>
 
-      <MetadataCardSkeleton {...metadata.alerts} />
-      <MetadataCardSkeleton {...metadata.applications} />
+      <Suspense fallback={<MetadataCardSkeleton {...metadata.alerts} />}>
+        <TotalOfPatientsWithAlertMetadataCard {...metadata.alerts} />
+      </Suspense>
+
+      <Suspense fallback={<MetadataCardSkeleton {...metadata.applications} />}>
+        <TotalOfSessionsMetadataCard {...metadata.applications} />
+      </Suspense>
     </section>
   )
 }
