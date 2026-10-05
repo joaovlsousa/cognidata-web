@@ -1,5 +1,5 @@
 import { useParams } from '@tanstack/react-router'
-import { useGetPatient } from '@/hooks/http/patient/use-get-patient'
+import { useGetPatient } from '@/hooks/http/patients/use-get-patient'
 import { EditPatientForm } from './edit-patient-form'
 
 export function EditPatientFormTrigger() {

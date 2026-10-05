@@ -26,7 +26,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { useCreateContact } from '@/hooks/http/contact/use-create-contact'
+import { useCreateContact } from '@/hooks/http/contacts/use-create-contact'
 
 const formSchema = z.object({
   name: z.string().min(10, 'Informe seu nome completo'),

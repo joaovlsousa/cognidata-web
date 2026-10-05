@@ -42,8 +42,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { useEditPatient } from '@/hooks/http/patient/use-edit-patient'
-import type { GetPatientResponse } from '@/http/patient/get-patient'
+import { useEditPatient } from '@/hooks/http/patients/use-edit-patient'
+import type { GetPatientResponse } from '@/http/patients/get-patient'
 import { cn, compareObjectValues, maskPhone } from '@/lib/utils'
 import {
   genderOptions,

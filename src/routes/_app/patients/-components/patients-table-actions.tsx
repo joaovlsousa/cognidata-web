@@ -20,7 +20,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { TableCell } from '@/components/ui/table'
-import { useDeletePatient } from '@/hooks/http/patient/use-delete-patient'
+import { useDeletePatient } from '@/hooks/http/patients/use-delete-patient'
 
 interface PatientsTableActionsProps {
   patient: {

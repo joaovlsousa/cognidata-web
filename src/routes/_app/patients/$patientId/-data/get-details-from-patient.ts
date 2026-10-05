@@ -1,5 +1,5 @@
 import { format } from 'date-fns'
-import type { GetPatientResponse } from '@/http/patient/get-patient'
+import type { GetPatientResponse } from '@/http/patients/get-patient'
 import { maskPhone } from '@/lib/utils'
 
 const kinshipMapper = {

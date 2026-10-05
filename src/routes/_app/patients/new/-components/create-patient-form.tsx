@@ -43,7 +43,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { useCreatePatient } from '@/hooks/http/patient/use-create-patient'
+import { useCreatePatient } from '@/hooks/http/patients/use-create-patient'
 import { cn, maskCpf, maskPhone } from '@/lib/utils'
 import {
   genderOptions,

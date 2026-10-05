@@ -3,8 +3,8 @@ import { useGetPatientsFilters } from '@/hooks/use-get-patients-filters'
 import {
   type CreatePatientRequest,
   createPatient,
-} from '@/http/patient/create-patient'
-import type { GetTotalOfPatientsResponse } from '@/http/patient/get-total-of-patients'
+} from '@/http/patients/create-patient'
+import type { GetTotalOfPatientsResponse } from '@/http/patients/get-total-of-patients'
 import { handleHttpError } from '../_errors/handle-http-error'
 
 export function useCreatePatient() {

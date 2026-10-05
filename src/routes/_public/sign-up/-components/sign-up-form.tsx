@@ -25,7 +25,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@/components/ui/input-group'
-import { useSignUp } from '@/hooks/http/applicator/use-sign-up'
+import { useSignUp } from '@/hooks/http/auth/use-sign-up'
 import { cn, maskCRP } from '@/lib/utils'
 
 const formSchema = z

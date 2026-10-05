@@ -7,8 +7,8 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
+import { useGetProfile } from '@/hooks/http/applicators/use-get-profile'
 import { useSignOut } from '@/hooks/http/auth/use-sign-out'
-import { useGetProfile } from '@/hooks/http/user/use-get-profile'
 
 export function UserButton() {
   const {

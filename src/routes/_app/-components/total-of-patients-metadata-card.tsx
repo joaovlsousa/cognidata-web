@@ -1,4 +1,4 @@
-import { useGetTotalOfGetPatients } from '@/hooks/http/patient/use-get-total-of-patients'
+import { useGetTotalOfGetPatients } from '@/hooks/http/patients/use-get-total-of-patients'
 import { MetadataCard } from './metadata-card'
 import type { MetadataCardSkeletonProps } from './metadata-card-skeleton'
 

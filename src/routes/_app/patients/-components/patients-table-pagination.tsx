@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { useGetPatients } from '@/hooks/http/patient/use-get-patients'
+import { useGetPatients } from '@/hooks/http/patients/use-get-patients'
 import { useGetPatientsFilters } from '@/hooks/use-get-patients-filters'
 import { useGetPatientsPagesPagination } from '@/hooks/use-get-patients-pages-pagination'
 

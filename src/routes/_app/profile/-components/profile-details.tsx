@@ -16,8 +16,8 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@/components/ui/input-group'
-import { useEditProfile } from '@/hooks/http/user/use-edit-profile'
-import { useGetProfile } from '@/hooks/http/user/use-get-profile'
+import { useEditProfile } from '@/hooks/http/applicators/use-edit-profile'
+import { useGetProfile } from '@/hooks/http/applicators/use-get-profile'
 import { maskCRP } from '@/lib/utils'
 
 const formSchema = z.object({

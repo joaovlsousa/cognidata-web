@@ -3,7 +3,7 @@ import { useGetPatientsFilters } from '@/hooks/use-get-patients-filters'
 import {
   type DeletePatientsByIdListRequest,
   deletePatientsByIdList,
-} from '@/http/patient/delete-patients-by-id-list'
+} from '@/http/patients/delete-patients-by-id-list'
 import { handleHttpError } from '../_errors/handle-http-error'
 
 export function useDeletePatientsByIdList() {

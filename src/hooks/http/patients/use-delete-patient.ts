@@ -4,9 +4,9 @@ import { useGetPatientsFilters } from '@/hooks/use-get-patients-filters'
 import {
   type DeletePatientRequest,
   deletePatient,
-} from '@/http/patient/delete-patient'
-import type { GetPatientsResponse } from '@/http/patient/get-patients'
-import type { GetTotalOfPatientsResponse } from '@/http/patient/get-total-of-patients'
+} from '@/http/patients/delete-patient'
+import type { GetPatientsResponse } from '@/http/patients/get-patients'
+import type { GetTotalOfPatientsResponse } from '@/http/patients/get-total-of-patients'
 import { handleHttpError } from '../_errors/handle-http-error'
 
 export function useDeletePatient() {

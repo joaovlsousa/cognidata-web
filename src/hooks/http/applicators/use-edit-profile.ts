@@ -1,6 +1,9 @@
 import { useMutation } from '@tanstack/react-query'
-import { type EditProfileRequest, editProfile } from '@/http/user/edit-profile'
-import type { GetProfileResponse } from '@/http/user/get-profile'
+import {
+  type EditProfileRequest,
+  editProfile,
+} from '@/http/applicators/edit-profile'
+import type { GetProfileResponse } from '@/http/applicators/get-profile'
 import { handleHttpError } from '../_errors/handle-http-error'
 
 export function useEditProfile() {

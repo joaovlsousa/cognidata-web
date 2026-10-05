@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useGetPatientsFilters } from '@/hooks/use-get-patients-filters'
-import { getPatients } from '@/http/patient/get-patients'
+import { getPatients } from '@/http/patients/get-patients'
 
 export function useGetPatients() {
   const { filters } = useGetPatientsFilters()

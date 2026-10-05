@@ -17,7 +17,7 @@ import {
 import { toast } from 'sonner'
 import { Loader } from '@/components/loader'
 import { Button } from '@/components/ui/button'
-import { useCreatePatientsFromCsv } from '@/hooks/http/patient/use-create-patients-from-csv'
+import { useCreatePatientsFromCsv } from '@/hooks/http/patients/use-create-patients-from-csv'
 import { cn, formatBytes } from '@/lib/utils'
 
 export function CreatePatientsFromCsvForm() {
