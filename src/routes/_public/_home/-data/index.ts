@@ -28,7 +28,7 @@ export const resources = [
     items: [
       'Avaliações individuais',
       'Testes validados',
-      'Registro de sessões',
+      'Registro de aplicações',
     ],
   },
   {

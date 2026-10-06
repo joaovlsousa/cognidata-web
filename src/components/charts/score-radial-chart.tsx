@@ -2,7 +2,7 @@
 
 import {
   Label,
-  PolarGrid,
+  PolarAngleAxis,
   PolarRadiusAxis,
   RadialBar,
   RadialBarChart,
@@ -12,41 +12,55 @@ import { type ChartConfig, ChartContainer } from '@/components/ui/chart'
 
 export const description = 'A radial chart with text'
 
-const chartData = [
-  { browser: 'safari', visitors: 200, fill: 'var(--color-safari)' },
-]
+interface ScoreRadialChartProps {
+  score: number
+  countQuestion: number
+  percentage: number
+}
 
 const chartConfig = {
-  visitors: {
-    label: 'Visitors',
-  },
-  safari: {
-    label: 'Safari',
-    color: 'var(--chart-2)',
+  score: {
+    label: 'Score',
+    color: 'var(--primary)',
   },
 } satisfies ChartConfig
 
-export function ChartRadialText() {
+export function ScoreRadialChart({
+  countQuestion,
+  percentage,
+  score,
+}: ScoreRadialChartProps) {
+  const normalizedPercentage = Math.min(Math.max(percentage, 0), 100)
+  const chartData = [
+    { title: 'percentage', percentage: normalizedPercentage, score },
+  ]
+
   return (
     <ChartContainer
       config={chartConfig}
-      className="mx-auto aspect-square max-h-64"
+      className="mx-auto aspect-square size-24"
     >
       <RadialBarChart
         data={chartData}
-        startAngle={0}
-        endAngle={250}
-        outerRadius={90}
-        innerRadius={80}
+        startAngle={90}
+        endAngle={-270}
+        outerRadius="86%"
+        innerRadius="70%"
       >
-        <PolarGrid
-          gridType="circle"
-          radialLines={false}
-          stroke="none"
-          className="first:fill-muted last:fill-background"
-          polarRadius={[90, 80]}
+        <PolarAngleAxis
+          type="number"
+          domain={[0, 100]}
+          tick={false}
+          axisLine={false}
         />
-        <RadialBar dataKey="visitors" background cornerRadius={10} />
+        <RadialBar
+          dataKey="percentage"
+          background={{ fill: 'var(--border)' }}
+          cornerRadius={10}
+          fill="var(--primary)"
+          isAnimationActive={false}
+        />
+
         <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
           <Label
             content={({ viewBox }) => {
@@ -60,17 +74,17 @@ export function ChartRadialText() {
                   >
                     <tspan
                       x={viewBox.cx}
-                      y={viewBox.cy}
-                      className="fill-foreground text-4xl font-bold"
+                      y={(viewBox.cy || 0) - 3}
+                      className="fill-foreground text-base font-bold"
                     >
-                      {chartData[0].visitors.toLocaleString()}
+                      {chartData[0].percentage.toLocaleString()}%
                     </tspan>
                     <tspan
                       x={viewBox.cx}
-                      y={(viewBox.cy || 0) + 24}
-                      className="fill-muted-foreground"
+                      y={(viewBox.cy || 0) + 10}
+                      className="fill-muted-foreground text-[8px]"
                     >
-                      Visitors
+                      {chartData[0].score.toLocaleString()}/{countQuestion}
                     </tspan>
                   </text>
                 )

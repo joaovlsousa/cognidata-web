@@ -76,7 +76,7 @@ export const reportFeatures = [
     icon: TrendingUpIcon,
     title: 'Theta e evolução',
     description:
-      'Estimativa da habilidade (Theta) e sua evolução ao longo das sessões.',
+      'Estimativa da habilidade (Theta) e sua evolução ao longo das aplicações.',
   },
   {
     icon: PercentIcon,
@@ -86,8 +86,8 @@ export const reportFeatures = [
   },
   {
     icon: FileCheckIcon,
-    title: 'Resumo da sessão',
+    title: 'Resumo da aplicação',
     description:
-      'Visão consolidada da sessão com recomendações e próximos passos clínicos.',
+      'Visão consolidada da aplicação com recomendações e próximos passos clínicos.',
   },
 ]

@@ -1,4 +1,4 @@
-export function useGetPatientsPagesPagination(
+export function usePagesPagination(
   currentPage: number,
   totalPages: number,
   windowSize = 5

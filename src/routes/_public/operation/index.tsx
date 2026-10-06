@@ -97,7 +97,7 @@ function RouteComponent() {
           <InfoCard
             icon={ChartSplineIcon}
             title="Gráficos de evolução"
-            description="Acompanhe a evolução dos habilidades ao longo das sessões com gráficos intuitivos."
+            description="Acompanhe a evolução dos habilidades ao longo das aplicações com gráficos intuitivos."
           >
             <ExampleChart />
           </InfoCard>

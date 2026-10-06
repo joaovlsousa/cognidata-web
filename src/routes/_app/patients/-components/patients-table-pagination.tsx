@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/select'
 import { useGetPatients } from '@/hooks/http/patients/use-get-patients'
 import { useGetPatientsFilters } from '@/hooks/use-get-patients-filters'
-import { useGetPatientsPagesPagination } from '@/hooks/use-get-patients-pages-pagination'
+import { usePagesPagination } from '@/hooks/use-pages-pagination'
 
 const perPageOptions = {
   10: '10 pacientes por página',
@@ -37,7 +37,7 @@ export function PatientsTablePagination() {
     data: { meta },
   } = useGetPatients()
 
-  const pages = useGetPatientsPagesPagination(meta.page, meta.totalPages)
+  const pages = usePagesPagination(meta.page, meta.totalPages)
 
   function handleNextPage() {
     if (meta.page >= meta.totalPages) {

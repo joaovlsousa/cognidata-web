@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { HomeIcon, SettingsIcon, UserIcon, UsersIcon } from 'lucide-react'
+import { ClipboardCheckIcon, HomeIcon, UserIcon, UsersIcon } from 'lucide-react'
 import { Suspense } from 'react'
 import { Logo } from '@/components/logo'
 import { Button } from '@/components/ui/button'
@@ -18,9 +18,9 @@ const links = [
     icon: UsersIcon,
   },
   {
-    label: 'Configurações',
-    href: '/settings',
-    icon: SettingsIcon,
+    label: 'Aplicações',
+    href: '/sessions',
+    icon: ClipboardCheckIcon,
   },
   {
     label: 'Seu perfil',

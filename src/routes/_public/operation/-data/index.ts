@@ -30,7 +30,8 @@ export const stepByStep = [
   {
     id: 3,
     title: 'Aplicação clínica',
-    description: 'Realize a sessão com o paciente de forma prática e segura.',
+    description:
+      'Realize a aplicação com o paciente de forma prática e segura.',
     icon: Gamepad2Icon,
   },
   {
@@ -57,11 +58,11 @@ export const stepByStep = [
 export const platformRecords = [
   {
     title: 'Tempo de início e fim',
-    description: 'Registra quando a sessão começa e termina.',
+    description: 'Registra quando a aplicação começa e termina.',
     icon: ClockIcon,
   },
   {
-    title: 'Duração da sessão',
+    title: 'Duração da aplicação',
     description: 'Mede o tempo total de aplicação.',
     icon: HourglassIcon,
   },

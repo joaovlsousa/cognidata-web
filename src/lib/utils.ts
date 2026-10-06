@@ -54,3 +54,12 @@ export function formatBytes(bytes: number): string {
 
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
+
+export function formatDuration(durationInSeconds: number): string {
+  const minutes = Math.floor(durationInSeconds / 60)
+  const seconds = durationInSeconds % 60
+
+  return minutes > 0
+    ? `${minutes}min ${seconds.toString().padStart(2, '0')}s`
+    : `${seconds.toString().padStart(2, '0')}s`
+}
