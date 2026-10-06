@@ -7,7 +7,7 @@ import {
   UserIcon,
 } from 'lucide-react'
 import { Fragment } from 'react'
-import { SkillsChart } from '@/components/skills-chart'
+import { SkillsBarChart } from '@/components/charts/skills-bar-chart'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { InfoCard } from '../-components/info-card'
@@ -91,7 +91,7 @@ function RouteComponent() {
             title="Resultados por habilidade"
             description="Visão clara das habilidades em aliteração, segmentação, memória visual, rima e coordenação viso-motora."
           >
-            <SkillsChart values={hablitiesChartValues} />
+            <SkillsBarChart values={hablitiesChartValues} />
           </InfoCard>
 
           <InfoCard

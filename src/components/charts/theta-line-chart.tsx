@@ -4,54 +4,52 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from './ui/chart'
+} from '../ui/chart'
 
 interface ThetaLineChartProps {
   data: {
-    session: string
+    item: string
     theta: number
-    fill?: string
+    difficulty: number
   }[]
 }
 
 const chartConfig = {
   theta: {
-    label: 'Theta',
+    label: 'Habilidade estimada',
     color: 'var(--primary)',
+  },
+  difficulty: {
+    label: 'Dificuldade do item',
+    color: 'var(--destructive)',
   },
 } satisfies ChartConfig
 
 export function ThetaLineChart({ data }: ThetaLineChartProps) {
-  data.forEach((item) => {
-    if (item.fill === undefined) {
-      item.fill = 'var(--primary)'
-    }
-  })
-
   return (
     <ChartContainer config={chartConfig}>
       <LineChart
         accessibilityLayer
         data={data}
         margin={{
-          top: 12,
-          right: 12,
-          left: 0,
+          top: 8,
+          right: 24,
+          left: -32,
           bottom: 0,
         }}
       >
         <CartesianGrid vertical={false} />
 
-        <XAxis dataKey="session" tickMargin={6} />
-        <YAxis domain={[-3, 3]} width={30} tickMargin={6} tickCount={7} />
+        <XAxis dataKey="item" />
+        <YAxis domain={[-3, 3]} tickCount={7} />
 
         <ChartTooltip
           cursor={false}
-          content={<ChartTooltipContent indicator="dot" nameKey="theta" />}
+          content={<ChartTooltipContent indicator="dot" className="min-w-52" />}
         />
         <Line
           dataKey="theta"
-          type="linear"
+          type="natural"
           stroke="var(--color-primary)"
           strokeWidth={2}
           dot={({ payload, ...props }) => {
@@ -61,8 +59,26 @@ export function ThetaLineChart({ data }: ThetaLineChartProps) {
                 r={4}
                 cx={props.cx}
                 cy={props.cy}
-                fill={payload.fill}
-                stroke={payload.fill}
+                fill="var(--primary)"
+                stroke="var(--primary)"
+              />
+            )
+          }}
+        />
+        <Line
+          dataKey="difficulty"
+          type="natural"
+          stroke="var(--color-destructive)"
+          strokeWidth={2}
+          dot={({ payload, ...props }) => {
+            return (
+              <Dot
+                key={payload.difficulty}
+                r={4}
+                cx={props.cx}
+                cy={props.cy}
+                fill="var(--destructive)"
+                stroke="var(--destructive)"
               />
             )
           }}

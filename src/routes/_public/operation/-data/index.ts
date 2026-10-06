@@ -12,7 +12,7 @@ import {
   TrendingUpIcon,
   UserIcon,
 } from 'lucide-react'
-import type { SkillsChartValues } from '@/components/skills-chart'
+import type { SkillsBarChartValues } from '@/components/charts/skills-bar-chart'
 
 export const stepByStep = [
   {
@@ -87,10 +87,9 @@ export const platformRecords = [
   },
 ]
 
-export const hablitiesChartValues: SkillsChartValues = {
+export const hablitiesChartValues: SkillsBarChartValues = {
   alliteration: 0.47,
   segmentation: -1.12,
   visualMemory: 2.22,
   rhyme: -0.77,
-  visualMotorCoordination: 1.3,
 }

@@ -1,19 +1,18 @@
 import { cn } from '@/lib/utils'
-import { Progress, ProgressLabel, ProgressValue } from './ui/progress'
+import { Progress, ProgressLabel, ProgressValue } from '../ui/progress'
 
-export interface SkillsChartValues {
+export interface SkillsBarChartValues {
   alliteration: number
   segmentation: number
   visualMemory: number
   rhyme: number
-  visualMotorCoordination: number
 }
 
-interface SkillsChartProps {
-  values: SkillsChartValues
+interface SkillsBarChartProps {
+  values: SkillsBarChartValues
 }
 
-export function SkillsChart({ values }: SkillsChartProps) {
+export function SkillsBarChart({ values }: SkillsBarChartProps) {
   function getSkillColorByValue(value: number): string {
     if (value < -1) {
       return 'bg-destructive'
@@ -77,19 +76,6 @@ export function SkillsChart({ values }: SkillsChartProps) {
         )}
       >
         <ProgressLabel>Rima</ProgressLabel>
-        <ProgressValue>{(_, value) => value}</ProgressValue>
-      </Progress>
-
-      <Progress
-        value={values.visualMotorCoordination}
-        min={-3}
-        max={3}
-        className={cn(
-          'w-full gap-2',
-          `**:data-[slot='progress-indicator']:${getSkillColorByValue(values.visualMotorCoordination)}`
-        )}
-      >
-        <ProgressLabel>Coordenação viso-motora</ProgressLabel>
         <ProgressValue>{(_, value) => value}</ProgressValue>
       </Progress>
     </div>

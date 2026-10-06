@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { DownloadIcon, UserPlusIcon } from 'lucide-react'
-import { SkillsChart } from '@/components/skills-chart'
-import { ThetaLineChart } from '@/components/theta-line-chart'
+import { SkillsBarChart } from '@/components/charts/skills-bar-chart'
+import { ThetaLineChart } from '@/components/charts/theta-line-chart'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -18,13 +18,11 @@ export const Route = createFileRoute('/_app/dashboard/')({
 })
 
 const data = [
-  { session: '01/01', theta: -1.2 },
-  { session: '02/01', theta: 0.2 },
-  { session: '03/01', theta: 2.2 },
-  { session: '04/01', theta: 1.2 },
-  { session: '05/01', theta: 1.75 },
-  { session: '06/01', theta: 3 },
-  { session: '07/01', theta: 2.5 },
+  { item: 'Item 1', theta: -1.2, difficulty: -0.3 },
+  { item: 'Item 2', theta: 1.8, difficulty: 0.4 },
+  { item: 'Item 3', theta: 0.2, difficulty: 0.1 },
+  { item: 'Item 4', theta: -0.8, difficulty: 0.3 },
+  { item: 'Item 5', theta: 1.5, difficulty: 0.9 },
 ]
 
 function RouteComponent() {
@@ -36,11 +34,10 @@ function RouteComponent() {
         <div className="col-span-2 space-y-6">
           <Card className="shadow-md">
             <CardHeader>
-              <CardTitle>
-                Evolução da habilidade estimada &theta; (theta)
-              </CardTitle>
+              <CardTitle>Evolução da habilidade estimada</CardTitle>
               <CardDescription>
-                Evolução média dos pacientes de forma geral nos últimos 30 dias.
+                Média da evolução, para cada tarefa, da dificuldade do item de
+                acordo com a habilidade estimada dos pacientes.
               </CardDescription>
             </CardHeader>
 
@@ -51,20 +48,19 @@ function RouteComponent() {
 
           <Card className="shadow-md">
             <CardHeader>
-              <CardTitle>Habilidades avaliadas</CardTitle>
+              <CardTitle>Habilidades estimadas</CardTitle>
               <CardDescription>
-                Média das habilidades avaliadas de todos os pacientes.
+                Média das habilidades estimadas de todos os pacientes.
               </CardDescription>
             </CardHeader>
 
             <CardContent>
-              <SkillsChart
+              <SkillsBarChart
                 values={{
                   alliteration: 0.72,
                   segmentation: 0.58,
                   visualMemory: 1.2,
                   rhyme: 0.87,
-                  visualMotorCoordination: 2.3,
                 }}
               />
             </CardContent>
