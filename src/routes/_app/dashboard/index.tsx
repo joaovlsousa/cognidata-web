@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { DownloadIcon, UserPlusIcon } from 'lucide-react'
-import { SkillsBarChart } from '@/components/charts/skills-bar-chart'
+import { Suspense } from 'react'
 import { ThetaLineChart } from '@/components/charts/theta-line-chart'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,6 +12,8 @@ import {
 } from '@/components/ui/card'
 import { AppHeader } from '../-components/app-header'
 import { MetadataSection } from '../-components/metadata-section'
+import { SessionsAverageChart } from './-components/sessions-average-chart'
+import { SessionsAverageChartSkeleton } from './-components/sessions-average-chart-skeleton'
 
 export const Route = createFileRoute('/_app/dashboard/')({
   component: RouteComponent,
@@ -55,14 +57,9 @@ function RouteComponent() {
             </CardHeader>
 
             <CardContent>
-              <SkillsBarChart
-                values={{
-                  alliteration: 0.72,
-                  segmentation: 0.58,
-                  visualMemory: 1.2,
-                  rhyme: 0.87,
-                }}
-              />
+              <Suspense fallback={<SessionsAverageChartSkeleton />}>
+                <SessionsAverageChart />
+              </Suspense>
             </CardContent>
           </Card>
         </div>
