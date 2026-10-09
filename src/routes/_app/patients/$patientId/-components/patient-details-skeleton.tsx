@@ -9,7 +9,9 @@ export function PatientDetailsSkeleton() {
         <Skeleton className="h-10 w-1/4" />
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
+      <Skeleton className="h-9 w-32" />
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Skeleton className="h-64" />
         <Skeleton className="h-64" />
         <Skeleton className="h-64" />
