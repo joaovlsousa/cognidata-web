@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { DownloadIcon, UserPlusIcon } from 'lucide-react'
 import { Suspense } from 'react'
-import { ThetaLineChart } from '@/components/charts/theta-line-chart'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -12,20 +11,13 @@ import {
 } from '@/components/ui/card'
 import { AppHeader } from '../-components/app-header'
 import { MetadataSection } from '../-components/metadata-section'
+import { ItemsAverageCard } from './-components/items-average-card'
 import { SessionsAverageChart } from './-components/sessions-average-chart'
 import { SessionsAverageChartSkeleton } from './-components/sessions-average-chart-skeleton'
 
 export const Route = createFileRoute('/_app/dashboard/')({
   component: RouteComponent,
 })
-
-const data = [
-  { item: 'Item 1', theta: -1.2, difficulty: -0.3 },
-  { item: 'Item 2', theta: 1.8, difficulty: 0.4 },
-  { item: 'Item 3', theta: 0.2, difficulty: 0.1 },
-  { item: 'Item 4', theta: -0.8, difficulty: 0.3 },
-  { item: 'Item 5', theta: 1.5, difficulty: 0.9 },
-]
 
 function RouteComponent() {
   return (
@@ -34,19 +26,7 @@ function RouteComponent() {
 
       <section className="grid grid-cols-3 items-start gap-6">
         <div className="col-span-2 space-y-6">
-          <Card className="shadow-md">
-            <CardHeader>
-              <CardTitle>Evolução da habilidade estimada</CardTitle>
-              <CardDescription>
-                Média da evolução, para cada tarefa, da dificuldade do item de
-                acordo com a habilidade estimada dos pacientes.
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent>
-              <ThetaLineChart data={data} />
-            </CardContent>
-          </Card>
+          <ItemsAverageCard />
 
           <Card className="shadow-md">
             <CardHeader>
