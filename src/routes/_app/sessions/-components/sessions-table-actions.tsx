@@ -31,7 +31,11 @@ export function SessionsTableActions({ patientId }: SessionsTableActionsProps) {
           <DropdownMenuGroup>
             <DropdownMenuLabel>Ações</DropdownMenuLabel>
 
-            <Link to="/patients/$patientId" params={{ patientId }}>
+            <Link
+              to="/patients/$patientId"
+              params={{ patientId }}
+              search={{ tab: 'performace' }}
+            >
               <DropdownMenuItem>
                 <InfoIcon className="text-primary hover:text-primary" />
                 <span>Detalhes do paciente</span>

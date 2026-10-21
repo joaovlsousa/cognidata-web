@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { format } from 'date-fns'
-import { UserIcon } from 'lucide-react'
+import { BarChart3Icon, UserIcon } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { DeleteAlertDialog } from '@/components/delete-alert-dialog'
@@ -8,7 +8,9 @@ import { AlertDialogDescription } from '@/components/ui/alert-dialog'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useDeletePatient } from '@/hooks/http/patients/use-delete-patient'
 import { useGetPatient } from '@/hooks/http/patients/use-get-patient'
+import { usePatientCurrentTab } from '@/hooks/use-patient-current-tab'
 import { PatientDetailsTab } from './patient-details-tab'
+import { PatientPerformanceTab } from './patient-performance-tab'
 import { PatientSettingsDropdown } from './patient-settings-dropdown'
 
 export function PatientDetails() {
@@ -16,6 +18,7 @@ export function PatientDetails() {
   const [isDeletePatientDialogOpen, setIsDeletePatientDialogOpen] =
     useState(false)
   const navigate = useNavigate()
+  const { filters, setFilters } = usePatientCurrentTab()
 
   const {
     data: { patient },
@@ -65,7 +68,18 @@ export function PatientDetails() {
           />
         </div>
 
-        <Tabs defaultValue="patient-details">
+        <Tabs
+          value={
+            filters.tab === 'performace'
+              ? 'patient-performance'
+              : 'patient-details'
+          }
+          onValueChange={(value) => {
+            setFilters({
+              tab: value === 'patient-performance' ? 'performace' : 'info',
+            })
+          }}
+        >
           <TabsList variant="line">
             <TabsTrigger
               value="patient-details"
@@ -74,9 +88,17 @@ export function PatientDetails() {
               <UserIcon />
               <span>Informações gerais</span>
             </TabsTrigger>
+            <TabsTrigger
+              value="patient-performance"
+              className="data-active:text-primary hover:text-primary/80 after:bg-primary"
+            >
+              <BarChart3Icon />
+              <span>Desempenho individual</span>
+            </TabsTrigger>
           </TabsList>
 
           <PatientDetailsTab patient={patient} />
+          <PatientPerformanceTab patientId={patientId} />
         </Tabs>
       </section>
     </>

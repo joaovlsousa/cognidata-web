@@ -82,6 +82,7 @@ export function PatientsTableActions({ patient }: PatientsTableActionsProps) {
               <Link
                 to="/patients/$patientId"
                 params={{ patientId: patient.id }}
+                search={{ tab: 'info' }}
               >
                 <DropdownMenuItem>
                   <InfoIcon className="text-primary hover:text-primary" />

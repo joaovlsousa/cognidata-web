@@ -58,6 +58,7 @@ export function PatientsTable() {
               <Link
                 to="/patients/$patientId"
                 params={{ patientId: patient.id }}
+                search={{ tab: 'info' }}
                 className="hover:underline"
               >
                 {patient.name}

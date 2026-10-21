@@ -32,6 +32,7 @@ export function SessionsTable() {
               <Link
                 to="/patients/$patientId"
                 params={{ patientId: session.patientId }}
+                search={{ tab: 'performace' }}
                 className="hover:underline"
               >
                 {session.patientName}
