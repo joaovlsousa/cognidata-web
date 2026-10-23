@@ -1,5 +1,4 @@
 import { GraduationCapIcon, HospitalIcon, UserIcon } from 'lucide-react'
-import { TabsContent } from '@/components/ui/tabs'
 import type { GetPatientResponse } from '@/http/patients/get-patient'
 import { getDetailsFromPatient } from '../-data/get-details-from-patient'
 import { PatientDetailsCard } from './patient-details-card'
@@ -13,7 +12,7 @@ export function PatientDetailsTab({ patient }: PatientDetailsTabProps) {
     getDetailsFromPatient(patient)
 
   return (
-    <TabsContent value="patient-details" className="space-y-10 pt-2">
+    <>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <PatientDetailsCard icon={UserIcon} title="Informações do paciente">
           <div className="space-y-3">
@@ -65,6 +64,6 @@ export function PatientDetailsTab({ patient }: PatientDetailsTabProps) {
           ))}
         </div>
       </PatientDetailsCard>
-    </TabsContent>
+    </>
   )
 }

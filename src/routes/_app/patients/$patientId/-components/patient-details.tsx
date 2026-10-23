@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { DeleteAlertDialog } from '@/components/delete-alert-dialog'
 import { AlertDialogDescription } from '@/components/ui/alert-dialog'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useDeletePatient } from '@/hooks/http/patients/use-delete-patient'
 import { useGetPatient } from '@/hooks/http/patients/use-get-patient'
 import { usePatientCurrentTab } from '@/hooks/use-patient-current-tab'
@@ -97,8 +97,13 @@ export function PatientDetails() {
             </TabsTrigger>
           </TabsList>
 
-          <PatientDetailsTab patient={patient} />
-          <PatientPerformanceTab patientId={patientId} />
+          <TabsContent value="patient-details" className="space-y-10 pt-2">
+            <PatientDetailsTab patient={patient} />
+          </TabsContent>
+
+          <TabsContent value="patient-performance" className="pt-2">
+            <PatientPerformanceTab patientId={patientId} />
+          </TabsContent>
         </Tabs>
       </section>
     </>

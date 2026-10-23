@@ -14,7 +14,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { TabsContent } from '@/components/ui/tabs'
 import { useGetLatestSessionByPatientId } from '@/hooks/http/sessions/use-get-latest-session-by-patient-id'
 import { formatDuration } from '@/lib/utils'
 
@@ -35,7 +34,7 @@ export function PatientPerformanceTab({
   const { data } = useGetLatestSessionByPatientId({ patientId })
 
   return (
-    <TabsContent value="patient-performance" className="pt-2">
+    <>
       <div className="overflow-hidden rounded-lg border">
         <Table>
           <TableHeader>
@@ -104,6 +103,6 @@ export function PatientPerformanceTab({
           />
         </CardContent>
       </Card>
-    </TabsContent>
+    </>
   )
 }
