@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { format } from 'date-fns'
-import { BarChart3Icon, UserIcon } from 'lucide-react'
+import { BarChart3Icon, TrendingUpIcon, UserIcon } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { DeleteAlertDialog } from '@/components/delete-alert-dialog'
@@ -10,6 +10,7 @@ import { useDeletePatient } from '@/hooks/http/patients/use-delete-patient'
 import { useGetPatient } from '@/hooks/http/patients/use-get-patient'
 import { usePatientCurrentTab } from '@/hooks/use-patient-current-tab'
 import { PatientDetailsTab } from './patient-details-tab'
+import { PatientEvolutionTab } from './patient-evolution-tab'
 import { PatientPerformanceTab } from './patient-performance-tab'
 import { PatientSettingsDropdown } from './patient-settings-dropdown'
 
@@ -72,11 +73,18 @@ export function PatientDetails() {
           value={
             filters.tab === 'performace'
               ? 'patient-performance'
-              : 'patient-details'
+              : filters.tab === 'evolution'
+                ? 'patient-evolution'
+                : 'patient-details'
           }
           onValueChange={(value) => {
             setFilters({
-              tab: value === 'patient-performance' ? 'performace' : 'info',
+              tab:
+                value === 'patient-performance'
+                  ? 'performace'
+                  : value === 'patient-evolution'
+                    ? 'evolution'
+                    : 'info',
             })
           }}
         >
@@ -95,6 +103,13 @@ export function PatientDetails() {
               <BarChart3Icon />
               <span>Desempenho individual</span>
             </TabsTrigger>
+            <TabsTrigger
+              value="patient-evolution"
+              className="data-active:text-primary hover:text-primary/80 after:bg-primary"
+            >
+              <TrendingUpIcon />
+              <span>Evolução do paciente</span>
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="patient-details" className="space-y-10 pt-2">
@@ -103,6 +118,10 @@ export function PatientDetails() {
 
           <TabsContent value="patient-performance" className="pt-2">
             <PatientPerformanceTab patientId={patientId} />
+          </TabsContent>
+
+          <TabsContent value="patient-evolution" className="pt-2">
+            <PatientEvolutionTab patientId={patientId} />
           </TabsContent>
         </Tabs>
       </section>

@@ -2,7 +2,9 @@ import { parseAsStringEnum, useQueryStates } from 'nuqs'
 import { useTransition } from 'react'
 
 export const patientCurrentTabSearchParams = {
-  tab: parseAsStringEnum(['info', 'performace']).withDefault('info'),
+  tab: parseAsStringEnum(['info', 'performace', 'evolution']).withDefault(
+    'info'
+  ),
 }
 
 export function usePatientCurrentTab() {
