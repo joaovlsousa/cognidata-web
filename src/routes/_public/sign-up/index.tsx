@@ -15,21 +15,21 @@ function RouteComponent() {
   const [showSuccessDialog, setShowSuccessDialog] = useState(false)
 
   return (
-    <section className="grid grid-cols-2 gap-x-10">
+    <section className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-x-10">
       {showSuccessDialog && <SuccessDialog />}
 
       <div className="space-y-6">
-        <h2 className="text-5xl font-bold leading-tight">
+        <h2 className="text-4xl font-bold leading-tight sm:text-5xl">
           Solicite acesso a plataforma
         </h2>
-        <p className="pr-16 font-medium text-muted-foreground leading-relaxed text-justify">
+        <p className="font-medium text-muted-foreground leading-relaxed text-justify lg:pr-16">
           O CogniData é uma plataforma para psicólogos e clinicas psicológicas
           que utilizam avaliações psicométricas e jogos educativos com
           embasamento cientifico, segurança e praticidade.
         </p>
         <h3 className="text-2xl font-bold">Quem pode solicitar acesso?</h3>
 
-        <div className="grid grid-cols-2 gap-x-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <InfoCard
             icon={UserIcon}
             title="Psicólogos clínicos"
@@ -43,7 +43,7 @@ function RouteComponent() {
         </div>
       </div>
 
-      <Card>
+      <Card className="h-fit">
         <CardHeader className="justify-center">
           <Logo />
         </CardHeader>

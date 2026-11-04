@@ -131,12 +131,12 @@ export function SignUpForm({ onSubmitSuccess }: SignUpFormProps) {
           )}
         />
 
-        <Field orientation="horizontal" className="items-start">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
           <Controller
             name="email"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid} className="w-2/3">
+              <Field data-invalid={fieldState.invalid} className="lg:w-2/3">
                 <FieldLabel htmlFor="email">Email profissional</FieldLabel>
                 <InputGroup>
                   <InputGroupInput
@@ -160,7 +160,7 @@ export function SignUpForm({ onSubmitSuccess }: SignUpFormProps) {
             name="crp"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid} className="w-1/3">
+              <Field data-invalid={fieldState.invalid} className="lg:w-1/3">
                 <FieldLabel htmlFor="crp">CRP</FieldLabel>
                 <InputGroup>
                   <InputGroupInput
@@ -181,14 +181,14 @@ export function SignUpForm({ onSubmitSuccess }: SignUpFormProps) {
               </Field>
             )}
           />
-        </Field>
+        </div>
 
-        <Field orientation="horizontal" className="items-start">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
           <Controller
             name="password"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={fieldState.invalid} className="lg:flex-1">
                 <FieldLabel htmlFor="password">Senha</FieldLabel>
                 <InputGroup>
                   <InputGroupInput
@@ -220,7 +220,7 @@ export function SignUpForm({ onSubmitSuccess }: SignUpFormProps) {
             name="confirmPassword"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={fieldState.invalid} className="lg:flex-1">
                 <FieldLabel htmlFor="confirmPassword">
                   Confirme sua senha
                 </FieldLabel>
@@ -250,33 +250,35 @@ export function SignUpForm({ onSubmitSuccess }: SignUpFormProps) {
               </Field>
             )}
           />
-        </Field>
+        </div>
 
         <FieldGroup>
-          <Field orientation="horizontal">
+          <Field orientation="horizontal" className="items-start gap-3">
             <Checkbox
               id="terms"
               checked={isAcceptTerms}
               onCheckedChange={handleAccepTerms}
               className={cn(
-                'cursor-pointer',
+                'mt-1 shrink-0 cursor-pointer',
                 acceptTermsError && 'ring ring-destructive border-none'
               )}
             />
 
             <FieldLabel
               htmlFor="terms"
-              className="text-muted-foreground font-medium"
+              className="min-w-0 flex-1 text-muted-foreground font-medium leading-relaxed"
             >
-              Li e aceito os{' '}
-              <Link to="/terms" className="text-primary">
-                Termos de uso
-              </Link>{' '}
-              e a{' '}
-              <Link to="/privacy" className="text-primary">
-                Política de privacidade
-              </Link>{' '}
-              do CogniData.
+              <span className="block min-w-0">
+                Li e aceito os{' '}
+                <Link to="/terms" className="text-primary">
+                  Termos de uso
+                </Link>{' '}
+                e a{' '}
+                <Link to="/privacy" className="text-primary">
+                  Política de privacidade
+                </Link>{' '}
+                do CogniData.
+              </span>
             </FieldLabel>
           </Field>
 
