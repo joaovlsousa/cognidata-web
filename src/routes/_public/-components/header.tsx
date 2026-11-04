@@ -12,24 +12,24 @@ export function Header() {
 
   return (
     <header className="fixed z-20 h-18 w-full border-b bg-background shadow">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-0">
         <Logo />
 
-        <div className="hidden items-center gap-x-4 lg:flex">
+        <div className="hidden lg:block">
           <Navbar />
+        </div>
 
-          <div className="flex gap-x-4">
-            <Link to={token ? '/dashboard' : '/sign-in'}>
-              <Button variant="outline" size="lg" className="px-6">
-                {token ? 'Ir para o painel' : 'Entrar'}
-              </Button>
-            </Link>
-            <Link to="/sign-up">
-              <Button size="lg" className="px-6">
-                Solicitar acesso
-              </Button>
-            </Link>
-          </div>
+        <div className="hidden gap-x-4 lg:flex">
+          <Link to={token ? '/dashboard' : '/sign-in'}>
+            <Button variant="outline" size="lg" className="px-6">
+              {token ? 'Ir para o painel' : 'Entrar'}
+            </Button>
+          </Link>
+          <Link to="/sign-up">
+            <Button size="lg" className="px-6">
+              Solicitar acesso
+            </Button>
+          </Link>
         </div>
 
         <Button
