@@ -32,7 +32,7 @@ export function SessionsTable() {
               <Link
                 to="/patients/$patientId"
                 params={{ patientId: session.patientId }}
-                search={{ tab: 'performace' }}
+                search={{ tab: 'performace', sessionId: session.id }}
                 className="hover:underline"
               >
                 {session.patientName}
@@ -59,7 +59,10 @@ export function SessionsTable() {
               {formatDuration(session.durationInSeconds)}
             </TableCell>
 
-            <SessionsTableActions patientId={session.patientId} />
+            <SessionsTableActions
+              patientId={session.patientId}
+              sessionId={session.id}
+            />
           </TableRow>
         ))}
       </TableBody>

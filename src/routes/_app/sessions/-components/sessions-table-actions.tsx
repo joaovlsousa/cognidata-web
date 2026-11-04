@@ -13,9 +13,13 @@ import { TableCell } from '@/components/ui/table'
 
 interface SessionsTableActionsProps {
   patientId: string
+  sessionId: string
 }
 
-export function SessionsTableActions({ patientId }: SessionsTableActionsProps) {
+export function SessionsTableActions({
+  patientId,
+  sessionId,
+}: SessionsTableActionsProps) {
   return (
     <TableCell className="pr-3 text-right">
       <DropdownMenu>
@@ -34,7 +38,7 @@ export function SessionsTableActions({ patientId }: SessionsTableActionsProps) {
             <Link
               to="/patients/$patientId"
               params={{ patientId }}
-              search={{ tab: 'performace' }}
+              search={{ tab: 'performace', sessionId }}
             >
               <DropdownMenuItem>
                 <InfoIcon className="text-primary hover:text-primary" />
