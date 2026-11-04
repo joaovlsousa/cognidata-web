@@ -11,7 +11,7 @@ import { Logo } from '@/components/logo'
 export function Footer() {
   return (
     <footer className="py-4 border-t">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-0">
         <section className="space-y-3">
           <Logo />
           <p className="text-sm text-muted-foreground font-medium">
