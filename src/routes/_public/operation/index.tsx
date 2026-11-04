@@ -21,28 +21,28 @@ export const Route = createFileRoute('/_public/operation/')({
 function RouteComponent() {
   return (
     <div className="space-y-10">
-      <section className="grid grid-cols-[40%_1fr] gap-x-6">
+      <section className="grid grid-cols-1 gap-8 lg:grid-cols-[40%_1fr] lg:gap-x-6">
         <div className="space-y-6">
-          <h2 className="text-5xl font-bold leading-tight">
+          <h2 className="text-4xl font-bold leading-tight sm:text-5xl">
             Como o CogniData transforma dados em acompanhamento clínico
           </h2>
-          <p className="pr-7 font-medium text-muted-foreground leading-relaxed text-justify">
+          <p className="font-medium text-muted-foreground leading-relaxed text-justify lg:pr-7">
             A plataforma conecta o cadastro do paciente, aplicação de avaliação
             ou jogo, processamento psicométrico, indicadores e relatórios para
             apoiar decisões clínicas com clareza e segurança.
           </p>
 
-          <div className="space-x-3">
-            <Link to="/sign-up">
-              <Button size="lg" className="w-1/2">
+          <div>
+            <Link to="/sign-up" className="block w-full sm:w-fit">
+              <Button size="lg" className="w-full px-6 sm:w-auto">
                 Solicitar acesso
               </Button>
             </Link>
           </div>
         </div>
 
-        <Card className="p-6 shadow-md">
-          <div className="grid grid-cols-3 gap-x-6 gap-y-10">
+        <Card className="p-4 shadow-md sm:p-6">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
             {stepByStep.map((step) => (
               <Fragment key={step.id}>
                 <div className="flex flex-col items-center gap-y-3">
@@ -70,7 +70,7 @@ function RouteComponent() {
       <section className="space-y-3">
         <h3 className="text-2xl font-bold">O que a plataforma registra</h3>
 
-        <div className="grid grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {platformRecords.map((record) => (
             <InfoCard
               key={record.title}
@@ -85,7 +85,7 @@ function RouteComponent() {
       <section className="space-y-3">
         <h3 className="text-2xl font-bold">O que o psicólogo recebe</h3>
 
-        <div className="grid grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           <InfoCard
             icon={ListIcon}
             title="Resultados por habilidade"
