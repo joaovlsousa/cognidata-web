@@ -44,6 +44,7 @@ export function Navbar({
           key={link.href}
           href={link.href}
           label={link.label}
+          orientation={orientation}
           isActive={showActiveTab && link.href === pathname}
         />
       ))}
