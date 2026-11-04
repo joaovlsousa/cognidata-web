@@ -47,7 +47,10 @@ export function Header() {
       {isMenuOpen && (
         <div className="border-b bg-background px-4 py-4 shadow-md sm:px-6 lg:hidden">
           <div className="flex flex-col gap-4">
-            <Navbar orientation="vertical" />
+            <Navbar
+              orientation="vertical"
+              onNavigate={() => setIsMenuOpen(false)}
+            />
             <div className="flex flex-col gap-3 border-t pt-4 sm:flex-row">
               <Link
                 to={token ? '/dashboard' : '/sign-in'}

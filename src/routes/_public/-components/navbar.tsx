@@ -24,11 +24,13 @@ const links = [
 interface NavbarProps {
   showActiveTab?: boolean
   orientation?: 'horizontal' | 'vertical'
+  onNavigate?: () => void
 }
 
 export function Navbar({
   orientation = 'horizontal',
   showActiveTab = true,
+  onNavigate,
 }: NavbarProps) {
   const { pathname } = useLocation()
 
@@ -45,6 +47,7 @@ export function Navbar({
           href={link.href}
           label={link.label}
           orientation={orientation}
+          onClick={onNavigate}
           isActive={showActiveTab && link.href === pathname}
         />
       ))}

@@ -6,6 +6,7 @@ interface NavLinkProps {
   href: string
   label: string
   orientation?: 'horizontal' | 'vertical'
+  onClick?: () => void
 }
 
 export function NavLink({
@@ -13,9 +14,10 @@ export function NavLink({
   isActive,
   label,
   orientation = 'horizontal',
+  onClick,
 }: NavLinkProps) {
   return (
-    <Link to={href} className="relative px-2">
+    <Link to={href} className="relative px-2" onClick={onClick}>
       <span
         className={cn(
           'text-sm font-medium text-muted-foreground',
