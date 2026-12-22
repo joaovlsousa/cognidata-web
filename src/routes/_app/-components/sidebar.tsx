@@ -1,61 +1,45 @@
-import { Link, useLocation } from '@tanstack/react-router'
-import { ClipboardCheckIcon, HomeIcon, UserIcon, UsersIcon } from 'lucide-react'
-import { Suspense } from 'react'
-import { Logo } from '@/components/logo'
+import { MenuIcon } from 'lucide-react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { UserButton } from './user-button'
-import { UserButtonSkeleton } from './user-button-skeleton'
-
-const links = [
-  {
-    label: 'Visão geral',
-    href: '/dashboard',
-    icon: HomeIcon,
-  },
-  {
-    label: 'Pacientes',
-    href: '/patients',
-    icon: UsersIcon,
-  },
-  {
-    label: 'Aplicações',
-    href: '/sessions',
-    icon: ClipboardCheckIcon,
-  },
-  {
-    label: 'Seu perfil',
-    href: '/profile',
-    icon: UserIcon,
-  },
-]
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
+import { SidebarContent } from './sidebar-content'
 
 export function Sidebar() {
-  const { pathname } = useLocation()
+  const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <aside className="fixed inset-0 w-72 p-4 flex flex-col gap-y-10 justify-between border-r">
-      <Logo />
+    <>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col justify-between gap-y-10 border-r p-4 lg:flex">
+        <SidebarContent />
+      </aside>
 
-      <nav className="flex-1 flex flex-col gap-y-2">
-        {links.map((link) => (
-          <Link key={link.href} to={link.href}>
-            <Button
-              variant={link.href === pathname ? 'default' : 'ghost'}
-              size="lg"
-              className="w-full justify-start gap-3"
-            >
-              <link.icon />
-              <span>{link.label}</span>
-            </Button>
-          </Link>
-        ))}
-      </nav>
+      <div className="sticky top-0 z-40 flex h-14 items-center border-b bg-background px-4 lg:hidden">
+        <Sheet open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Abrir menu de navegação"
+              />
+            }
+          >
+            <MenuIcon />
+          </SheetTrigger>
 
-      <section className="h-16 w-full min-w-0 grid grid-rows-1 place-items-center">
-        <Suspense fallback={<UserButtonSkeleton />}>
-          <UserButton />
-        </Suspense>
-      </section>
-    </aside>
+          <SheetContent side="left" className="w-72 max-w-[85vw] p-0">
+            <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
+            <aside className="flex h-full flex-1 flex-col justify-between gap-y-10 p-4">
+              <SidebarContent onNavigate={() => setIsOpen(false)} />
+            </aside>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </>
   )
 }
