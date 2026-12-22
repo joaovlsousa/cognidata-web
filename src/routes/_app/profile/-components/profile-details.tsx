@@ -59,7 +59,7 @@ export function ProfileDetails() {
   return (
     <form
       onSubmit={form.handleSubmit(handleSubmit)}
-      className="max-w-2/3 mx-auto space-y-10"
+      className="mx-auto w-full space-y-10 md:max-w-2/3"
     >
       <div className="grid place-items-center">
         <div className="size-24 grid place-items-center rounded-full bg-primary/10 ring ring-primary">
@@ -93,15 +93,23 @@ export function ProfileDetails() {
           )}
         />
 
-        <Field orientation="horizontal" className="items-start">
+        <Field
+          orientation="horizontal"
+          className="flex-col items-stretch md:flex-row md:items-start"
+        >
           <Controller
             name="email"
             control={form.control}
             render={({ field }) => (
-              <Field className="w-2/3">
+              <Field className="w-full md:w-2/3">
                 <FieldLabel htmlFor="email">Email profissional</FieldLabel>
                 <InputGroup>
-                  <InputGroupInput {...field} disabled autoComplete="email" />
+                  <InputGroupInput
+                    {...field}
+                    disabled
+                    autoComplete="email"
+                    className="truncate"
+                  />
                   <InputGroupAddon>
                     <MailIcon />
                   </InputGroupAddon>
@@ -113,7 +121,7 @@ export function ProfileDetails() {
             name="crp"
             control={form.control}
             render={({ field }) => (
-              <Field className="w-1/3">
+              <Field className="w-full md:w-1/3">
                 <FieldLabel htmlFor="crp">CRP</FieldLabel>
                 <InputGroup>
                   <InputGroupInput {...field} disabled />
@@ -129,7 +137,7 @@ export function ProfileDetails() {
         <Button
           type="submit"
           size="lg"
-          className="max-w-fit px-6"
+          className="w-full px-6 md:max-w-fit md:w-auto"
           disabled={editProfileMutation.isPending}
         >
           {editProfileMutation.isPending ? (

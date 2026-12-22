@@ -19,11 +19,11 @@ function RouteComponent() {
         description="Acompanhe as aplicações realizadas e o desempenho dos pacientes."
       />
 
-      <MetadataSection className="order-3 grid-cols-1 gap-6 md:order-none md:grid-cols-3 md:gap-10" />
+      <MetadataSection className="order-3 grid-cols-1 gap-6 md:order-0 md:grid-cols-3 md:gap-10" />
 
-      <section className="order-2 rounded-xl border shadow-md md:order-none">
+      <section className="order-2 rounded-xl border shadow-md md:order-0">
         <div className="w-full overflow-x-auto">
-          <div className="min-w-[1120px]">
+          <div className="min-w-280">
             <Suspense
               fallback={
                 <>
