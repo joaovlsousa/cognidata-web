@@ -99,8 +99,8 @@ function RouteComponent() {
         </section>
 
         <section className="order-3 rounded-xl border shadow-md md:order-0">
-          <div className="w-full overflow-x-auto">
-            <div className="min-w-215">
+          <div className="w-full overflow-x-auto lg:overflow-x-visible">
+            <div className="min-w-215 lg:min-w-0">
               <Suspense
                 fallback={
                   <>

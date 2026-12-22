@@ -20,9 +20,14 @@ export function UserButton() {
     await signOutMutation.mutateAsync()
   }
 
+  const DEFAULT_SIGN_OUT_BUTTON = 'open'
+
   return (
-    <Accordion className="w-full min-w-0">
-      <AccordionItem className="w-full min-w-0">
+    <Accordion
+      className="w-full min-w-0"
+      defaultValue={[DEFAULT_SIGN_OUT_BUTTON]}
+    >
+      <AccordionItem className="w-full min-w-0" value={DEFAULT_SIGN_OUT_BUTTON}>
         <AccordionTrigger className="w-full min-w-0 flex items-center gap-x-2 rounded-md transition-all hover:no-underline">
           <div className="size-10 grid place-items-center shrink-0 rounded-full ring ring-primary bg-primary/10">
             <span className="text-lg font-bold text-primary">
@@ -37,7 +42,7 @@ export function UserButton() {
           </div>
         </AccordionTrigger>
 
-        <AccordionContent className="">
+        <AccordionContent>
           <div className="pb-4">
             <Button
               onClick={handleSignOut}

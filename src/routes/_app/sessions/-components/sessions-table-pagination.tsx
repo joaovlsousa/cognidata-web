@@ -72,7 +72,7 @@ export function SessionsTablePagination() {
   }, [filters.name])
 
   return (
-    <div className="flex w-full min-w-[1120px] items-center justify-between gap-x-6 rounded-t-xl bg-muted p-3 pr-6">
+    <div className="flex w-full min-w-[1120px] items-center justify-between gap-x-6 rounded-t-xl bg-muted p-3 pr-6 lg:min-w-0">
       <InputGroup className="w-72 shrink-0">
         <InputGroupInput
           value={name}

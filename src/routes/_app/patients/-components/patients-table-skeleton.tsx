@@ -4,7 +4,7 @@ import { PatientsTableHeader } from './patients-table-header'
 
 export function PatientsTableSkeleton() {
   return (
-    <Table className="min-w-200">
+    <Table className="min-w-200 lg:min-w-0">
       <PatientsTableHeader patientsIds={[]} />
 
       <TableBody>

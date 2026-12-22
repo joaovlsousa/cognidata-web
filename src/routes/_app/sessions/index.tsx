@@ -22,8 +22,8 @@ function RouteComponent() {
       <MetadataSection className="order-3 grid-cols-1 gap-6 md:order-0 md:grid-cols-3 md:gap-10" />
 
       <section className="order-2 rounded-xl border shadow-md md:order-0">
-        <div className="w-full overflow-x-auto">
-          <div className="min-w-280">
+        <div className="w-full overflow-x-auto lg:overflow-x-visible">
+          <div className="min-w-280 lg:min-w-0">
             <Suspense
               fallback={
                 <>

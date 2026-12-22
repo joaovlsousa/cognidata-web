@@ -31,7 +31,7 @@ export function PatientsTablePaginationDisabled() {
   const { filters } = useGetPatientsFilters()
 
   return (
-    <div className="flex w-full min-w-215 items-center justify-between gap-x-6 rounded-t-xl bg-muted p-3 pr-6">
+    <div className="flex w-full min-w-215 items-center justify-between gap-x-6 rounded-t-xl bg-muted p-3 pr-6 lg:min-w-0">
       <InputGroup className="w-72 shrink-0">
         <InputGroupInput
           value={filters.name ?? ''}
