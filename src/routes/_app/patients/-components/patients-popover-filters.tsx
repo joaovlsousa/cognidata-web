@@ -17,7 +17,11 @@ export function PatientsPopoverFilters() {
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline" size="lg" className="px-6">
+          <Button
+            variant="outline"
+            size="lg"
+            className="w-full px-6 md:w-auto"
+          >
             <FunnelIcon />
             <span>Filtros</span>
           </Button>

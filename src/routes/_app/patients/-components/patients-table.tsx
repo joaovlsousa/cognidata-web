@@ -36,7 +36,7 @@ export function PatientsTable() {
   const patientsIds = patients.map((patient) => patient.id)
 
   return (
-    <Table>
+    <Table className="min-w-[800px]">
       <PatientsTableHeader patientsIds={patientsIds} />
 
       <TableBody>
