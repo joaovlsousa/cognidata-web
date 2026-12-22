@@ -72,8 +72,8 @@ export function SessionsTablePagination() {
   }, [filters.name])
 
   return (
-    <div className="flex items-center justify-between gap-x-6 rounded-t-xl bg-muted p-3">
-      <InputGroup>
+    <div className="flex w-full min-w-[1120px] items-center justify-between gap-x-6 rounded-t-xl bg-muted p-3 pr-6">
+      <InputGroup className="w-72 shrink-0">
         <InputGroupInput
           value={name}
           onChange={(e) => handleChange(e.target.value)}

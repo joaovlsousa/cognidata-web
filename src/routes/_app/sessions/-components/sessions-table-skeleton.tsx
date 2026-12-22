@@ -4,7 +4,7 @@ import { SessionsTableHeader } from './sessions-table-header'
 
 export function SessionsTableSkeleton() {
   return (
-    <Table>
+    <Table className="min-w-[1120px]">
       <SessionsTableHeader />
 
       <TableBody>

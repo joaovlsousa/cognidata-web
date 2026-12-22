@@ -20,7 +20,7 @@ export function SessionsTable() {
   } = useGetSessions()
 
   return (
-    <Table>
+    <Table className="min-w-280">
       <SessionsTableHeader />
 
       <TableBody>

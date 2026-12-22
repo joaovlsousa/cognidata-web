@@ -13,26 +13,30 @@ export const Route = createFileRoute('/_app/sessions/')({
 
 function RouteComponent() {
   return (
-    <div className="space-y-10">
+    <div className="flex flex-col gap-10">
       <AppHeader
         title="Aplicações"
         description="Acompanhe as aplicações realizadas e o desempenho dos pacientes."
       />
 
-      <MetadataSection />
+      <MetadataSection className="order-3 grid-cols-1 gap-6 md:order-none md:grid-cols-3 md:gap-10" />
 
-      <section className="rounded-xl border shadow-md">
-        <Suspense
-          fallback={
-            <>
-              <SessionsTablePaginationDisabled />
-              <SessionsTableSkeleton />
-            </>
-          }
-        >
-          <SessionsTablePagination />
-          <SessionsTable />
-        </Suspense>
+      <section className="order-2 rounded-xl border shadow-md md:order-none">
+        <div className="w-full overflow-x-auto">
+          <div className="min-w-[1120px]">
+            <Suspense
+              fallback={
+                <>
+                  <SessionsTablePaginationDisabled />
+                  <SessionsTableSkeleton />
+                </>
+              }
+            >
+              <SessionsTablePagination />
+              <SessionsTable />
+            </Suspense>
+          </div>
+        </div>
       </section>
     </div>
   )
