@@ -102,7 +102,7 @@ export function CreatePatientForm() {
         </CardHeader>
 
         <CardContent>
-          <FieldGroup className="grid grid-cols-[60%_1fr]">
+          <FieldGroup className="grid grid-cols-1 md:grid-cols-[60%_1fr]">
             <Controller
               name="name"
               control={form.control}
@@ -154,7 +154,10 @@ export function CreatePatientForm() {
               )}
             />
 
-            <Field orientation="horizontal" className="items-start">
+            <Field
+              orientation="horizontal"
+              className="flex-col items-stretch md:flex-row md:items-start"
+            >
               <Controller
                 name="dateOfBirth"
                 control={form.control}
@@ -256,7 +259,7 @@ export function CreatePatientForm() {
         </CardHeader>
 
         <CardContent>
-          <FieldGroup className="grid grid-cols-[60%_1fr]">
+          <FieldGroup className="grid grid-cols-1 md:grid-cols-[60%_1fr]">
             <Controller
               name="patientResponsibleName"
               control={form.control}
@@ -387,12 +390,15 @@ export function CreatePatientForm() {
         </CardHeader>
 
         <CardContent>
-          <FieldGroup className="grid grid-cols-[50%_1fr_1fr]">
+          <FieldGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[50%_1fr_1fr]">
             <Controller
               name="schoolName"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="md:col-span-2 lg:col-span-1"
+                >
                   <FieldLabel htmlFor="schoolName">Nome da escola</FieldLabel>
                   <InputGroup>
                     <InputGroupInput
@@ -558,7 +564,7 @@ export function CreatePatientForm() {
       <Button
         type="submit"
         size="lg"
-        className="px-6"
+        className="w-full px-6 md:w-auto"
         disabled={createPatientMutation.isPending}
       >
         {createPatientMutation.isPending ? <Loader /> : <SaveIcon />}

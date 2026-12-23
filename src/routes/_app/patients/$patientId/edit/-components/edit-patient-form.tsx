@@ -117,7 +117,7 @@ export function EditPatientForm({ patient }: EditPatientFormProps) {
         </CardHeader>
 
         <CardContent>
-          <FieldGroup className="grid grid-cols-[60%_1fr]">
+          <FieldGroup className="grid grid-cols-1 md:grid-cols-[60%_1fr]">
             <Controller
               name="name"
               control={form.control}
@@ -203,7 +203,10 @@ export function EditPatientForm({ patient }: EditPatientFormProps) {
               name="gender"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid} className="max-w-1/2">
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="md:max-w-1/2"
+                >
                   <FieldLabel htmlFor="gender">Gênero</FieldLabel>
                   <Select
                     items={genderOptions}
@@ -243,7 +246,7 @@ export function EditPatientForm({ patient }: EditPatientFormProps) {
         </CardHeader>
 
         <CardContent>
-          <FieldGroup className="grid grid-cols-[60%_1fr]">
+          <FieldGroup className="grid grid-cols-1 md:grid-cols-[60%_1fr]">
             <Controller
               name="patientResponsibleName"
               control={form.control}
@@ -374,12 +377,15 @@ export function EditPatientForm({ patient }: EditPatientFormProps) {
         </CardHeader>
 
         <CardContent>
-          <FieldGroup className="grid grid-cols-[50%_1fr_1fr]">
+          <FieldGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[50%_1fr_1fr]">
             <Controller
               name="schoolName"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="md:col-span-2 lg:col-span-1"
+                >
                   <FieldLabel htmlFor="schoolName">Nome da escola</FieldLabel>
                   <InputGroup>
                     <InputGroupInput
@@ -545,7 +551,7 @@ export function EditPatientForm({ patient }: EditPatientFormProps) {
       <Button
         type="submit"
         size="lg"
-        className="px-6"
+        className="w-full px-6 md:w-auto"
         disabled={editPatientMutation.isPending}
       >
         {editPatientMutation.isPending ? <Loader /> : <SaveIcon />}
