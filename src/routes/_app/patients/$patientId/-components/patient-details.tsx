@@ -48,9 +48,9 @@ export function PatientDetails() {
       </DeleteAlertDialog>
 
       <section className="space-y-8">
-        <div className="flex items-end justify-between">
-          <div className="flex items-center gap-x-3">
-            <div className="size-12 grid place-items-center ring text-primary rounded-md text-xl font-semibold bg-primary/10 ring-primary">
+        <div className="flex flex-col items-start gap-y-3 md:flex-row md:items-end md:justify-between">
+          <div className="flex items-start gap-x-3">
+            <div className="size-12 shrink-0 grid place-items-center ring text-primary rounded-md text-xl font-semibold bg-primary/10 ring-primary">
               {patient.name[0].toUpperCase()}
             </div>
 
@@ -88,29 +88,31 @@ export function PatientDetails() {
             })
           }}
         >
-          <TabsList variant="line">
-            <TabsTrigger
-              value="patient-details"
-              className="data-active:text-primary hover:text-primary/80 after:bg-primary"
-            >
-              <UserIcon />
-              <span>Informações gerais</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="patient-performance"
-              className="data-active:text-primary hover:text-primary/80 after:bg-primary"
-            >
-              <BarChart3Icon />
-              <span>Desempenho individual</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="patient-evolution"
-              className="data-active:text-primary hover:text-primary/80 after:bg-primary"
-            >
-              <TrendingUpIcon />
-              <span>Evolução do paciente</span>
-            </TabsTrigger>
-          </TabsList>
+          <div className="w-full overflow-x-auto overflow-y-hidden pb-2">
+            <TabsList variant="line" className="min-w-max">
+              <TabsTrigger
+                value="patient-details"
+                className="data-active:text-primary hover:text-primary/80 after:bg-primary"
+              >
+                <UserIcon />
+                <span>Informações gerais</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="patient-performance"
+                className="data-active:text-primary hover:text-primary/80 after:bg-primary"
+              >
+                <BarChart3Icon />
+                <span>Desempenho individual</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="patient-evolution"
+                className="data-active:text-primary hover:text-primary/80 after:bg-primary"
+              >
+                <TrendingUpIcon />
+                <span>Evolução do paciente</span>
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
           <TabsContent value="patient-details" className="space-y-10 pt-2">
             <PatientDetailsTab patient={patient} />
